@@ -70,6 +70,8 @@
 		/* Styles généraux */
 		.name-section {
 			padding: 15px 20px;
+			display: flex;
+			align-items: center;
 		}
 
 		.name-section span:first-child {
@@ -84,6 +86,8 @@
 		.photo-section {
 			padding: 20px;
 			text-align: left;
+			display: flex;
+			align-items: center;
 		}
 
 		.photo-section img {
@@ -95,6 +99,9 @@
 
 		.about-section {
 			padding: 20px;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
 		}
 
 		.about-section h1 {
@@ -208,7 +215,7 @@
 			display: block;
 		}
 
-		/* RESPONSIVE - GRAND ÉCRAN (md et plus) */
+		/* RESPONSIVE - ÉCRANS MOYENS (md - 768px et plus) */
 		@media (min-width: 768px) {
 			/* Tout devient visible */
 			.photo-section,
@@ -218,52 +225,19 @@
 				display: block;
 			}
 
-			/* Container avec flex pour layout 2 colonnes */
-			.cv-container {
-				display: flex;
-				flex-direction: column;
+			/* Pour la div sombre: sections en colonnes de même largeur */
+			#darkSection .row-sections > section {
+				padding: 20px;
 			}
+		}
 
-			/* Header vertical - nom puis photo puis about */
-			header {
-				display: flex;
-				flex-wrap: wrap;
-			}
-
-			header .name-section {
-				flex: 0 0 100%;
-				max-width: 100%;
-			}
-
-			header .photo-section {
-				flex: 0 0 100%;
-				max-width: 100%;
-			}
-
-			header .about-section {
-				flex: 0 0 100%;
-				max-width: 100%;
-			}
-
-			/* Main en colonne verticale (section sombre AU-DESSUS de la section claire) */
-			main {
-				display: flex;
-				flex-direction: column;
-			}
-
-			#darkSection {
-				width: 100%;
-				max-width: 100%;
-			}
-
-			#lightSection {
-				width: 100%;
-				max-width: 100%;
-			}
+		/* RESPONSIVE - GRANDS ÉCRANS (lg - 992px et plus) */
+		@media (min-width: 992px) {
+			/* Rien de spécifique ici, Bootstrap gère avec les classes col-lg */
 		}
 	</style>
 
-	<title>CV responsive</title>
+	<title>CV responsive - Partie 3</title>
 </head>
 
 <body class="lightZone">
@@ -271,17 +245,17 @@
 	<div class="container-fluid cv-container">
 		<!-- HEADER -->
 		<header class="row">
-			<!-- Nom -->
-			<div class="name-section col-12">
+			<!-- Nom - Auto sur MD, Auto sur LG -->
+			<div class="name-section col-12 col-md col-lg-auto">
 				<span>Absa</span>
 				<span>NDIAYE</span>
 			</div>
-			<!-- Photo -->
-			<div class="photo-section col-12">
+			<!-- Photo - Auto sur MD, 3 colonnes sur LG, ordre last sur LG -->
+			<div class="photo-section col-12 col-md-auto col-lg-3 order-lg-last">
 				<img src="cv.png" alt="photo">
 			</div>
-			<!-- À propos -->
-			<section class="about-section col-12">
+			<!-- À propos - 12 colonnes sur MD (comportement par défaut), occupe l'espace restant sur LG -->
+			<section class="about-section col-12 col-lg">
 				<h1>A propos de nous</h1>
 				<p>
 					Decrivez en quelques lignes vos compétences clés pour le poste et vos objectifs de carrière. Vous
@@ -293,41 +267,44 @@
 		</header>
 
 		<!-- MAIN -->
-		<main>
-			<!-- Section sombre -->
-			<div id="darkSection" class="darkZone col-12">
-				<!-- Contact (toujours visible) -->
-				<section>
-					<h1>Contact</h1>
-					<p>77 100 20 30 / 76 100 20 30</p>
-					<p>absa@emploidakar.com </p>
-					<p>Rue Kaolack, Point E, Dakar</p>
-				</section>
+		<main class="row">
+			<!-- Section sombre - 12 colonnes sur XS/SM/MD/XL, 3 colonnes sur LG, ordre last sur LG -->
+			<div id="darkSection" class="darkZone col-12 col-lg-3 order-lg-last">
+				<!-- Row pour organiser les sections en colonnes sur MD et LG -->
+				<div class="row row-sections">
+					<!-- Contact - 12 colonnes sur XS/SM/XL, colonnes égales sur MD/LG -->
+					<section class="col-12 col-md col-lg-12">
+						<h1>Contact</h1>
+						<p>77 100 20 30 / 76 100 20 30</p>
+						<p>absa@emploidakar.com </p>
+						<p>Rue Kaolack, Point E, Dakar</p>
+					</section>
 
-				<!-- Compétence (masqué sur mobile) -->
-				<section class="competence-section">
-					<h1>Compétence</h1>
-					<ul>
-						<li>Bonne élocution</li>
-						<li>Rythme verbal, ton</li>
-						<li>Maitrise des outils de bureautique</li>
-						<li>Respect du timing</li>
-					</ul>
-				</section>
+					<!-- Compétence - 12 colonnes sur XS/SM/XL, colonnes égales sur MD/LG -->
+					<section class="competence-section col-12 col-md col-lg-12">
+						<h1>Compétence</h1>
+						<ul>
+							<li>Bonne élocution</li>
+							<li>Rythme verbal, ton</li>
+							<li>Maitrise des outils de bureautique</li>
+							<li>Respect du timing</li>
+						</ul>
+					</section>
 
-				<!-- Langues (masqué sur mobile) -->
-				<section class="langues-section">
-					<h1>Langues</h1>
-					<ul>
-						<li>Français</li>
-						<li>Anglais</li>
-						<li>Pulaar</li>
-					</ul>
-				</section>
+					<!-- Langues - 12 colonnes sur XS/SM/XL, colonnes égales sur MD/LG -->
+					<section class="langues-section col-12 col-md col-lg-12">
+						<h1>Langues</h1>
+						<ul>
+							<li>Français</li>
+							<li>Anglais</li>
+							<li>Pulaar</li>
+						</ul>
+					</section>
+				</div>
 			</div>
 
-			<!-- Section claire (masquée sur mobile) -->
-			<div id="lightSection" class="col-12">
+			<!-- Section claire - 12 colonnes sur XS/SM/MD/XL, 9 colonnes sur LG -->
+			<div id="lightSection" class="col-12 col-lg-9">
 				<!-- Expériences -->
 				<section>
 					<h1>Experiences</h1>
