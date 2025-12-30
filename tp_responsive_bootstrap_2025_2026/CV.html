@@ -7,25 +7,281 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
 	<!-- Bootstrap CSS -->
-	<link rel="stylesheet" href="resources/css/bootstrap.min.css" />
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.6.2/css/bootstrap.min.css" />
+	
+	<style>
+		@font-face {
+			font-family: 'Sensation';
+			src: url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/webfonts/fa-solid-900.woff2') format('woff2');
+			font-weight: normal;
+			font-style: normal;
+		}
+
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		body {
+			font-family: Arial, sans-serif;
+		}
+
+		/* CLASSES COULEURS */
+		.lightZone {
+			background-color: #E2E7FA;
+			color: #3D3A35;
+		}
+
+		.darkZone {
+			background-color: #3D3A35;
+			color: #E2E7FA;
+		}
+
+		/* Container avec bordure */
+		.container, .container-fluid {
+			border: 2px solid #1a3a52;
+		}
+
+		/* Règles H1 dans lightZone */
+		.lightZone h1 {
+			border-bottom: 2px solid #1a3a52;
+			font-size: 38px;
+		}
+
+		/* Règles H1 dans darkZone */
+		.darkZone h1 {
+			border-bottom: 2px solid #b8d4e8;
+			font-size: 38px;
+		}
+
+		/* Règles H1 dans sous-section de lightZone */
+		.lightZone section section h1 {
+			border-bottom: none;
+			font-size: 20px;
+		}
+
+		/* Font Sensation pour les span dans header */
+		header span {
+			font-size: 38px;
+			font-family: 'Sensation', Arial, sans-serif;
+		}
+
+		/* Styles généraux */
+		.name-section {
+			padding: 15px 20px;
+		}
+
+		.name-section span:first-child {
+			font-weight: 300;
+			margin-right: 5px;
+		}
+
+		.name-section span:last-child {
+			font-weight: 700;
+		}
+
+		.photo-section {
+			padding: 20px;
+			text-align: left;
+		}
+
+		.photo-section img {
+			width: 150px;
+			height: 180px;
+			object-fit: cover;
+			border: 2px solid #1a3a52;
+		}
+
+		.about-section {
+			padding: 20px;
+		}
+
+		.about-section h1 {
+			font-weight: bold;
+			margin-bottom: 10px;
+		}
+
+		.about-section p {
+			font-size: 0.85rem;
+			line-height: 1.5;
+			text-align: justify;
+		}
+
+		/* Section sombre */
+		#darkSection {
+			padding: 0;
+		}
+
+		#darkSection section {
+			padding: 20px;
+		}
+
+		#darkSection section h1 {
+			font-weight: bold;
+			margin-bottom: 12px;
+			padding-bottom: 5px;
+		}
+
+		#darkSection section p {
+			font-size: 0.85rem;
+			margin: 5px 0;
+			line-height: 1.4;
+		}
+
+		#darkSection ul {
+			list-style: none;
+			padding-left: 0;
+			margin: 0;
+		}
+
+		#darkSection ul li {
+			font-size: 0.85rem;
+			margin: 5px 0;
+			padding-left: 15px;
+			position: relative;
+		}
+
+		#darkSection ul li:before {
+			content: "•";
+			position: absolute;
+			left: 0;
+		}
+
+		/* Section claire */
+		#lightSection {
+			padding: 25px;
+		}
+
+		#lightSection > section {
+			margin-bottom: 30px;
+		}
+
+		#lightSection > section > h1 {
+			font-weight: bold;
+			margin-bottom: 15px;
+			padding-bottom: 5px;
+		}
+
+		#lightSection section section {
+			margin-bottom: 20px;
+			padding: 15px;
+			background-color: rgba(255, 255, 255, 0.3);
+			border-left: 3px solid #1a3a52;
+		}
+
+		#lightSection section section h1 {
+			margin-bottom: 8px;
+			font-weight: bold;
+		}
+
+		#lightSection section section p {
+			font-size: 0.8rem;
+			margin: 3px 0;
+		}
+
+		#lightSection ul {
+			margin-top: 10px;
+			padding-left: 20px;
+			font-size: 0.8rem;
+		}
+
+		#lightSection ul li {
+			margin: 4px 0;
+			line-height: 1.4;
+		}
+
+		/* MOBILE FIRST - Sur petit écran, masquer presque tout */
+		.competence-section,
+		.langues-section,
+		#lightSection {
+			display: none;
+		}
+
+		/* La photo est visible sur mobile */
+		.photo-section {
+			display: block;
+		}
+
+		/* Header et main en mode mobile */
+		header, main {
+			display: block;
+		}
+
+		/* RESPONSIVE - GRAND ÉCRAN (md et plus) */
+		@media (min-width: 768px) {
+			/* Tout devient visible */
+			.photo-section,
+			.competence-section,
+			.langues-section,
+			#lightSection {
+				display: block;
+			}
+
+			/* Container avec flex pour layout 2 colonnes */
+			.cv-container {
+				display: flex;
+				flex-direction: column;
+			}
+
+			/* Header vertical - nom puis photo puis about */
+			header {
+				display: flex;
+				flex-wrap: wrap;
+			}
+
+			header .name-section {
+				flex: 0 0 100%;
+				max-width: 100%;
+			}
+
+			header .photo-section {
+				flex: 0 0 100%;
+				max-width: 100%;
+			}
+
+			header .about-section {
+				flex: 0 0 100%;
+				max-width: 100%;
+			}
+
+			/* Main en colonne verticale (section sombre AU-DESSUS de la section claire) */
+			main {
+				display: flex;
+				flex-direction: column;
+			}
+
+			#darkSection {
+				width: 100%;
+				max-width: 100%;
+			}
+
+			#lightSection {
+				width: 100%;
+				max-width: 100%;
+			}
+		}
+	</style>
 
 	<title>CV responsive</title>
 </head>
 
-<body>
-	<!-- Container principal -->
-	<div class="container-fluid">
-		<!-- Header comme row -->
+<body class="lightZone">
+	<!-- CONTAINER -->
+	<div class="container-fluid cv-container">
+		<!-- HEADER -->
 		<header class="row">
-			<!-- Q3: Fils directs de header en col-12 (extra small) -->
-			<div class="col-12">
+			<!-- Nom -->
+			<div class="name-section col-12">
 				<span>Absa</span>
 				<span>NDIAYE</span>
 			</div>
-			<div class="col-12">
+			<!-- Photo -->
+			<div class="photo-section col-12">
 				<img src="cv.png" alt="photo">
 			</div>
-			<section class="col-12">
+			<!-- À propos -->
+			<section class="about-section col-12">
 				<h1>A propos de nous</h1>
 				<p>
 					Decrivez en quelques lignes vos compétences clés pour le poste et vos objectifs de carrière. Vous
@@ -35,18 +291,21 @@
 				</p>
 			</section>
 		</header>
-		
-		<!-- Main comme row -->
-		<main class="row">
-			<!-- Q3: Fils directs de main en col-12 (extra small) -->
-			<div id="darkSection" class="col-12">
+
+		<!-- MAIN -->
+		<main>
+			<!-- Section sombre -->
+			<div id="darkSection" class="darkZone col-12">
+				<!-- Contact (toujours visible) -->
 				<section>
 					<h1>Contact</h1>
 					<p>77 100 20 30 / 76 100 20 30</p>
 					<p>absa@emploidakar.com </p>
 					<p>Rue Kaolack, Point E, Dakar</p>
 				</section>
-				<section>
+
+				<!-- Compétence (masqué sur mobile) -->
+				<section class="competence-section">
 					<h1>Compétence</h1>
 					<ul>
 						<li>Bonne élocution</li>
@@ -55,7 +314,9 @@
 						<li>Respect du timing</li>
 					</ul>
 				</section>
-				<section>
+
+				<!-- Langues (masqué sur mobile) -->
+				<section class="langues-section">
 					<h1>Langues</h1>
 					<ul>
 						<li>Français</li>
@@ -65,7 +326,9 @@
 				</section>
 			</div>
 
+			<!-- Section claire (masquée sur mobile) -->
 			<div id="lightSection" class="col-12">
+				<!-- Expériences -->
 				<section>
 					<h1>Experiences</h1>
 					<section>
@@ -93,6 +356,8 @@
 						</ul>
 					</section>
 				</section>
+
+				<!-- Formations -->
 				<section>
 					<h1>Formations</h1>
 					<section>
@@ -109,9 +374,9 @@
 			</div>
 		</main>
 	</div>
-	
-	<script src="resources/js/jquery-3.5.1.slim.min.js"></script>
-	<script src="resources/js/bootstrap.bundle.min.js"></script>
+
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.slim.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.6.2/js/bootstrap.bundle.min.js"></script>
 </body>
 
 </html>
